@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace test_DB
+{
+    public class DocGia
+    {
+        string _MaDocGia;
+
+        public string MaDocGia
+        {
+            get { return _MaDocGia; }
+            set { _MaDocGia = value; }
+        }
+        string _TenDocGia;
+        string _GioiTinh;
+        string _DiaChi;
+        string _MaTheThuVien;
+    }
+}

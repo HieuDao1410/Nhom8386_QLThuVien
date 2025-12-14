@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace test_DB
+{
+    public partial class Form1 : Form
+    {
+        XuLy dt = new XuLy();
+        public Form1()
+        {
+            InitializeComponent();
+            this.Load += Form1_Load;
+            this.btn_Them.Click += btn_Them_Click;
+        }
+
+        void btn_Them_Click(object sender, EventArgs e)
+        {
+            btn_Luu.Enabled = true;
+            dataGridView1.AllowUserToAddRows = true;
+            dataGridView1.ReadOnly = false;
+
+            for (int i = 0; i < dataGridView1.Rows.Count - 1; i++)
+            {
+                dataGridView1.Rows[i].ReadOnly = true;
+            }
+            dataGridView1.FirstDisplayedScrollingRowIndex = dataGridView1.Rows.Count - 1;
+        }
+
+        void Form1_Load(object sender, EventArgs e)
+        {
+            
+
+            DataTable ketqua = dt.LoadDSDocGia();
+            dataGridView1.DataSource = ketqua;
+            DataBinding(ketqua);
+
+
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+
+            foreach (Control item in tableLayoutPanel1.Controls)
+            {
+                if (item.GetType() == typeof(TextBox) || item.GetType() == typeof(ComboBox) || item.GetType() == typeof(MaskedTextBox))
+                    item.Enabled = false;
+            }
+
+            btn_Sua.Enabled = btn_Xoa.Enabled = btn_Luu.Enabled = false;
+        }
+        public void DataBinding(DataTable pData)
+        {
+            txt_MaDG.DataBindings.Clear();
+            txt_TenDG.DataBindings.Clear();
+            txt_GioiTinh.DataBindings.Clear();
+            txt_DiaChi.DataBindings.Clear();
+            txt_MaTV.DataBindings.Clear();
+
+            txt_MaDG.DataBindings.Add("text", pData, "MaDocGia");
+            txt_TenDG.DataBindings.Add("text", pData, "TenDG");
+            txt_GioiTinh.DataBindings.Add("text", pData, "GioiTinh");
+            txt_DiaChi.DataBindings.Add("text", pData, "DiaChi");
+            txt_MaTV.DataBindings.Add("text", pData, "MaTheTV");
+        }
+    }
+}
